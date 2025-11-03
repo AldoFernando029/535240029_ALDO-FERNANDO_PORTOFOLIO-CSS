@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --neon-blue: #00eaff;
+  --neon-purple: #a020f0;
+  --dark-bg: #020617;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-purple);
+}
+
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--dark-bg);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.portfolio-bg {
+  background-image: url("/images/background/backgroundportofolio.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.portfolio-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+  z-index: 0;
+}
+
+/* PROFILE SECTION */
+.profile-section {
+  margin-top: 6rem;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+  position: relative;
+}
+
+.profile-card {
+  background: #a020f0; /* warna kuning seperti contoh */
+  border-radius: 12px;
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 260px;
+  box-shadow:#00eaff;
+  transition: all 0.4s ease;
+  animation: fadeInDown 1.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-8px);
+  box-shadow:#00eaff;
+}
+
+.profile-photo-frame {
+  background: #00b2ff; /* biru di belakang foto */
+  border-radius: 50%;
+  padding: 6px;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(0,178,255,0.6);
+}
+
+.profile-photo {
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border: 3px solid white;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0,178,255,0.8);
+}
+
+.profile-name {
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.profile-role {
+  color: #333;
+  font-size: 0.95rem;
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+/* SECTION CARD */
+.section-card {
+  background: var(--glass-bg);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 2.5rem;
+  margin: 2.5rem 1rem;
+  width: 90%;
+  max-width: 800px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  z-index: 2;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  animation: fadeInUp 1.2s ease;
+}
+
+.section-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,234,255,0.15), rgba(160,32,240,0.15));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.section-card:hover::before {
+  opacity: 1;
+}
+
+.section-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 40px rgba(0,234,255,0.5);
+}
+
+.section-card h2 {
+  font-size: 1.9rem;
+  color: var(--neon-blue);
+  text-shadow: 0 0 12px rgba(0, 234, 255, 0.8);
+  margin-bottom: 1.2rem;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.skill-badge {
+  background: rgba(0,234,255,0.12);
+  border: 1px solid rgba(0,234,255,0.4);
+  color: var(--neon-blue);
+  border-radius: 30px;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 15px rgba(0,234,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-badge:hover {
+  color: #000;
+  background: var(--neon-blue);
+  box-shadow: 0 0 30px var(--neon-blue);
+  transform: scale(1.15) rotate(3deg);
+}
+
+.skill-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-badge:hover::after {
+  opacity: 1;
+}
+
+/* CONTACT BUTTONS */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  border: 1px solid var(--neon-blue);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  color: white;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px var(--neon-blue);
+  color: #000;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 3rem;
+  padding: 1rem 0;
+  color: #b0faff;
+  font-size: 0.9rem;
+  text-shadow: 0 0 10px var(--neon-blue);
+  z-index: 2;
+  position: relative;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .profile-card {
+    width: 220px;
+    padding: 2rem;
+  }
+
+  .profile-photo-frame {
+    width: 130px;
+    height: 130px;
+  }
+
+  .profile-photo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-name {
+    font-size: 1.1rem;
+  }
+
+  .section-card {
+    padding: 1.8rem;
+  }
+}
